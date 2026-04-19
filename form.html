@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd0d5;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+        }
+        button {
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2196f3;
+            color: white;
+        }
+        button[type="reset"] {
+            background-color: #e0e0e0;
+            color: #333;
+            margin-left: 10px;
+        }
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .note {
+            font-size: 0.95rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulir Pendaftaran</h1>
+        <p class="note">Silakan isi data diri Anda dengan lengkap. Semua field yang bertanda * wajib diisi.</p>
+        <form id="pendaftaran-form">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap *</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="contoh@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="tanggal-lahir">Tanggal Lahir</label>
+                <input type="date" id="tanggal-lahir" name="tanggal_lahir">
+            </div>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="jenis_kelamin" value="Pria"> Pria</label>
+                    <label><input type="radio" name="jenis_kelamin" value="Wanita"> Wanita</label>
+                    <label><input type="radio" name="jenis_kelamin" value="Lainnya"> Lainnya</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Hobi</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="hobi" value="Membaca"> Membaca</label>
+                    <label><input type="checkbox" name="hobi" value="Olahraga"> Olahraga</label>
+                    <label><input type="checkbox" name="hobi" value="Musik"> Musik</label>
+                    <label><input type="checkbox" name="hobi" value="Travel"> Travel</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="negara">Negara</label>
+                <select id="negara" name="negara">
+                    <option value="">Pilih negara</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Malaysia">Malaysia</option>
+                    <option value="Singapura">Singapura</option>
+                    <option value="Thailand">Thailand</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pesan">Pesan / Keterangan</label>
+                <textarea id="pesan" name="pesan" placeholder="Tulis pesan atau catatan tambahan"></textarea>
+            </div>
+            <div class="actions">
+                <button type="submit">Kirim</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('pendaftaran-form');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const tanggalLahir = document.getElementById('tanggal-lahir').value;
+            const negara = document.getElementById('negara').value || 'Tidak dipilih';
+            const pesan = document.getElementById('pesan').value.trim() || 'Tidak ada pesan';
+
+            const jenisKelamin = document.querySelector('input[name="jenis_kelamin"]:checked');
+            const jenisKelaminText = jenisKelamin ? jenisKelamin.value : 'Tidak dipilih';
+
+            const hobiElements = document.querySelectorAll('input[name="hobi"]:checked');
+            const hobiValues = Array.from(hobiElements).map(el => el.value);
+            const hobiText = hobiValues.length ? hobiValues.join(', ') : 'Tidak ada hobi dipilih';
+
+            const message = `Data yang dikirim:\n\n` +
+                `Nama Lengkap: ${nama}\n` +
+                `Email: ${email}\n` +
+                `Tanggal Lahir: ${tanggalLahir || 'Tidak diisi'}\n` +
+                `Jenis Kelamin: ${jenisKelaminText}\n` +
+                `Hobi: ${hobiText}\n` +
+                `Negara: ${negara}\n` +
+                `Pesan: ${pesan}`;
+
+            alert(message);
+        });
+    </script>
+</body>
+</html>
